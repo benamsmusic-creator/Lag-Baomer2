@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>La Buvette</title>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    :root{--bg:#0f0f0f;--surface:#1a1a1a;--surface2:#242424;--border:#2e2e2e;--accent:#f5c842;--accent2:#ff6b35;--green:#4ade80;--red:#f87171;--text:#f0f0f0;--muted:#888;--fd:'Syne',sans-serif;--fb:'DM Sans',sans-serif;}
+    body{background:var(--bg);color:var(--text);font-family:var(--fb);}
+    .nav{display:flex;gap:4px;padding:16px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;position:sticky;top:0;z-index:100;}
+    .nb{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--fb);font-size:13px;font-weight:500;white-space:nowrap;transition:all .2s;}
+    .nb.active{background:var(--accent);color:#000;border-color:var(--accent);font-weight:700;}
+    .nb:hover{color:var(--text);border-color:#555;}
+    .wrap{max-width:440px;margin:0 auto;padding:24px 16px 120px;}
+    .hero{text-align:center;padding:32px 0 24px;}
+    .hero-e{font-size:48px;}
+    .hero-t{font-family:var(--fd);font-size:28px;font-weight:800;color:var(--accent);margin-top:8px;}
+    .hero-s{color:var(--muted);font-size:14px;margin-top:4px;}
+    .cat-l{font-family:var(--fd);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:16px 0 8px;}
+    .mi{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:8px;}
+    .mi-e{font-size:28px;width:40px;text-align:center;}
+    .mi-i{flex:1;}
+    .mi-n{font-weight:500;font-size:15px;}
+    .mi-p{color:var(--accent);font-weight:700;font-size:14px;margin-top:2px;}
+    .mi-c{display:flex;align-items:center;gap:10px;}
+    .qb{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;}
+    .qb:hover{background:var(--accent);color:#000;}
+    .qd{font-weight:700;min-width:20px;text-align:center;font-size:15px;}
+    .cbar{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:16px;z-index:200;}
+    .cinn{max-width:440px;margin:0 auto;}
+    .cinf{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+    .cc{color:var(--muted);font-size:13px;}
+    .ct{font-family:var(--fd);font-size:20px;font-weight:800;color:var(--accent);}
+    .btn{width:100%;padding:16px;border-radius:12px;border:none;background:var(--accent);color:#000;font-family:var(--fd);font-size:16px;font-weight:800;cursor:pointer;}
+    .btn:hover{opacity:.85;}
+    .btn:disabled{opacity:.4;cursor:not-allowed;}
+    .cow{max-width:440px;margin:0 auto;padding:24px 16px 40px;}
+    .sect{font-family:var(--fd);font-size:22px;font-weight:800;margin-bottom:20px;}
+    .rc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:20px;}
+    .ri{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;}
+    .ri:not(:last-child){border-bottom:1px solid var(--border);}
+    .ri span:last-child{color:var(--accent);font-weight:600;}
+    .rtot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;margin-top:4px;border-top:1px solid var(--border);font-family:var(--fd);font-size:20px;font-weight:800;}
+    .rtot span:last-child{color:var(--accent);}
+    .fl{font-size:11px;color:var(--muted);margin-bottom:6px;letter-spacing:1px;text-transform:uppercase;}
+    .fi{width:100%;padding:14px 16px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:var(--fb);font-size:15px;margin-bottom:16px;outline:none;}
+    .fi:focus{border-color:var(--accent);}
+    .sbox{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:20px;}
+    .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+    .ci{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--fb);font-size:15px;outline:none;}
+    .ci:focus{border-color:var(--accent);}
+    .ci::placeholder{color:var(--muted);}
+    .cr2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+    .cnw{position:relative;margin-top:12px;}
+    .cbi{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:800;pointer-events:none;}
+    .secr{display:flex;align-items:center;gap:6px;margin-top:14px;color:var(--muted);font-size:12px;}
+    .paying{display:flex;flex-direction:column;align-items:center;padding:60px 20px;text-align:center;}
+    .spin{width:48px;height:48px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:20px;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .errb{color:var(--red);font-size:13px;padding:12px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);border-radius:8px;margin-bottom:16px;}
+    .cfm{max-width:440px;margin:0 auto;padding:60px 16px;text-align:center;}
+    .cfm-i{font-size:72px;margin-bottom:24px;animation:pop .4s ease;}
+    @keyframes pop{0%{transform:scale(.5);opacity:0}80%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+    .cfm-t{font-family:var(--fd);font-size:28px;font-weight:800;color:var(--green);margin-bottom:12px;}
+    .cfm-s{color:var(--muted);font-size:15px;line-height:1.6;}
+    .cfm-id{display:inline-block;margin-top:24px;padding:10px 20px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-family:var(--fd);font-size:18px;font-weight:700;color:var(--accent);letter-spacing:2px;}
+    .snote{margin-top:24px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--muted);font-size:13px;line-height:1.6;}
+    .snote strong{color:var(--text);}
+    .kw{padding:24px 16px;}
+    .kh{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+    .kt{font-family:var(--fd);font-size:26px;font-weight:800;}
+    .lbdg{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--green);padding:6px 12px;border-radius:20px;font-size:12px;color:var(--green);}
+    .ldot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite;}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+    .srow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+    .scrd{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;}
+    .sval{font-family:var(--fd);font-size:24px;font-weight:800;color:var(--accent);}
+    .slbl{font-size:11px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px;}
+    .ogrd{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+    .ocrd{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;}
+    .ocrd.att{border-left:4px solid var(--accent2);}
+    .ocrd.prp{border-left:4px solid var(--accent);}
+    .ocrd.prt{border-left:4px solid var(--green);opacity:.6;}
+    .otop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+    .oid{font-family:var(--fd);font-size:18px;font-weight:800;}
+    .oph{font-size:12px;color:var(--muted);margin-top:2px;}
+    .otim{font-size:12px;color:var(--muted);}
+    .sbdg{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+    .sbdg.att{background:rgba(255,107,53,.15);color:var(--accent2);}
+    .sbdg.prp{background:rgba(245,200,66,.15);color:var(--accent);}
+    .sbdg.prt{background:rgba(74,222,128,.15);color:var(--green);}
+    .oitms{border-top:1px solid var(--border);padding-top:12px;}
+    .oln{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;}
+    .oln span:first-child{color:var(--muted);}
+    .ototl{font-family:var(--fd);font-weight:800;font-size:16px;color:var(--accent);margin-top:10px;}
+    .kbtn{width:100%;margin-top:14px;padding:12px;border-radius:10px;border:none;cursor:pointer;font-family:var(--fd);font-size:14px;font-weight:700;}
+    .kbtn.start{background:var(--accent);color:#000;}
+    .kbtn.done{background:var(--green);color:#000;}
+    .kbtn.sent{background:var(--surface2);color:var(--muted);cursor:default;}
+    .adw{max-width:700px;margin:0 auto;padding:24px 16px;}
+    .adh{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+    .adt{font-family:var(--fd);font-size:26px;font-weight:800;}
+    .badd{padding:10px 20px;background:var(--accent);color:#000;border:none;border-radius:10px;cursor:pointer;font-family:var(--fd);font-weight:700;font-size:14px;}
+    .adtb{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+    .adr{display:grid;grid-template-columns:40px 1fr auto auto auto;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);}
+    .adr:last-child{border-bottom:none;}
+    .adr.hdr{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+    .prf{width:70px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--accent);font-family:var(--fd);font-weight:700;font-size:15px;text-align:center;outline:none;}
+    .svb{padding:6px 14px;border-radius:8px;border:1px solid var(--green);background:transparent;color:var(--green);cursor:pointer;font-size:13px;font-weight:600;}
+    .svb:hover{background:var(--green);color:#000;}
+    .dlb{padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:13px;}
+    .dlb:hover{border-color:var(--red);color:var(--red);}
+    .mlov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:300;padding:16px;}
+    .mld{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;width:100%;max-width:380px;}
+    .mlt{font-family:var(--fd);font-size:20px;font-weight:800;margin-bottom:20px;}
+    .mla{display:flex;gap:10px;margin-top:20px;}
+    .mlc{flex:1;padding:12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--fb);font-size:15px;}
+    .mlok{flex:1;padding:12px;border-radius:10px;border:none;background:var(--accent);color:#000;cursor:pointer;font-family:var(--fd);font-size:15px;font-weight:700;}
+    .bkb{display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:8px;cursor:pointer;font-family:var(--fb);font-size:14px;margin-bottom:20px;}
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState}=React;
+const MENU=[
+  {id:1,name:"Coca-Cola",price:2.5,emoji:"🥤",cat:"Boissons"},
+  {id:2,name:"Eau minérale",price:1.5,emoji:"💧",cat:"Boissons"},
+  {id:3,name:"Jus d'orange",price:2.0,emoji:"🍊",cat:"Boissons"},
+  {id:4,name:"Bière pression",price:3.5,emoji:"🍺",cat:"Boissons"},
+  {id:5,name:"Café",price:1.5,emoji:"☕",cat:"Chauds"},
+  {id:6,name:"Thé",price:1.5,emoji:"🍵",cat:"Chauds"},
+  {id:7,name:"Hot-dog",price:3.0,emoji:"🌭",cat:"Snacks"},
+  {id:8,name:"Sandwich jambon",price:4.0,emoji:"🥪",cat:"Snacks"},
+  {id:9,name:"Chips",price:1.5,emoji:"🥨",cat:"Snacks"},
+  {id:10,name:"Brownie",price:2.0,emoji:"🍫",cat:"Snacks"},
+];
+const MOCK=[
+  {id:"CMD-001",phone:"06 12 34 56 78",items:[{name:"Coca-Cola",qty:2},{name:"Hot-dog",qty:1}],total:8.0,status:"en_attente",time:"14:23"},
+  {id:"CMD-002",phone:"07 98 76 54 32",items:[{name:"Bière pression",qty:1},{name:"Chips",qty:1}],total:5.0,status:"en_preparation",time:"14:25"},
+  {id:"CMD-003",phone:"06 55 44 33 22",items:[{name:"Café",qty:2},{name:"Brownie",qty:2}],total:7.0,status:"pret",time:"14:20"},
+];
+function f4(v){return v.replace(/\D/g,"").slice(0,16).replace(/(.{4})/g,"$1 ").trim();}
+function fE(v){const c=v.replace(/\D/g,"").slice(0,4);return c.length>=3?c.slice(0,2)+"/"+c.slice(2):c;}
+function brand(n){const d=n.replace(/\s/g,"");if(d.startsWith("4"))return"VISA";if(d.startsWith("5"))return"MC";if(d.startsWith("3"))return"AMEX";return"";}
+
+function App(){
+  const [scr,setScr]=useState("client");
+  const [cart,setCart]=useState({});
+  const [phone,setPhone]=useState("");
+  const [menu,setMenu]=useState(MENU);
+  const [orders,setOrders]=useState(MOCK);
+  const [prices,setPrices]=useState(Object.fromEntries(MENU.map(i=>[i.id,i.price])));
+  const [modal,setModal]=useState(false);
+  const [nw,setNw]=useState({name:"",price:"",emoji:"🍽️",cat:"Boissons"});
+  const [savedId,setSavedId]=useState(null);
+  const [cnum,setCnum]=useState(""); const [exp,setExp]=useState(""); const [cvc,setCvc]=useState(""); const [cname,setCname]=useState("");
+  const [paying,setPaying]=useState(false); const [err,setErr]=useState(""); const [lastPh,setLastPh]=useState(""); const [cnt,setCnt]=useState(MOCK.length);
+
+  const total=Object.entries(cart).reduce((s,[id,q])=>{const it=menu.find(i=>i.id===+id);return s+(it?it.price*q:0);},0);
+  const qty=Object.values(cart).reduce((s,q)=>s+q,0);
+  const add=id=>setCart(c=>({...c,[id]:(c[id]||0)+1}));
+  const rem=id=>setCart(c=>{const n={...c};if(n[id]>1)n[id]--;else delete n[id];return n;});
+  const pay=async()=>{
+    if(!cnum||!exp||!cvc||!cname){setErr("Remplis tous les champs.");return;}
+    setErr("");setPaying(true);
+    await new Promise(r=>setTimeout(r,2000));
+    const n=cnt+1;setCnt(n);
+    setOrders(o=>[{id:`CMD-${String(n).padStart(3,"0")}`,phone,total,
+      items:Object.entries(cart).map(([id,q])=>({name:menu.find(i=>i.id===+id)?.name,qty:q})),
+      status:"en_attente",time:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})
+    },...o]);
+    setLastPh(phone);setPaying(false);
+    setCart({});setPhone("");setCnum("");setExp("");setCvc("");setCname("");
+    setScr("confirmation");
+  };
+  const advance=id=>setOrders(o=>o.map(ord=>{
+    if(ord.id!==id)return ord;
+    if(ord.status==="en_attente")return{...ord,status:"en_preparation"};
+    if(ord.status==="en_preparation")return{...ord,status:"pret"};
+    return ord;
+  }));
+  const saveP=id=>{setMenu(m=>m.map(i=>i.id===id?{...i,price:+prices[id]}:i));setSavedId(id);setTimeout(()=>setSavedId(null),1500);};
+  const delIt=id=>setMenu(m=>m.filter(i=>i.id!==id));
+  const addIt=()=>{if(!nw.name||!nw.price)return;const it={id:Date.now(),...nw,price:+nw.price};setMenu(m=>[...m,it]);setPrices(p=>({...p,[it.id]:it.price}));setNw({name:"",price:"",emoji:"🍽️",cat:"Boissons"});setModal(false);};
+  const cats=[...new Set(menu.map(i=>i.cat))];
+  const SL={en_attente:"En attente",en_preparation:"En préparation",pret:"Prêt ✓"};
+  const SC={en_attente:"att",en_preparation:"prp",pret:"prt"};
+
+  return <div>
+    <nav className="nav">
+      {[{k:"client",l:"🛒 Commander"},{k:"confirmation",l:"✅ Confirmation"},{k:"cuisine",l:"👨‍🍳 Cuisine"},{k:"admin",l:"⚙️ Admin"}].map(({k,l})=>(
+        <button key={k} className={`nb${scr===k?" active":""}`} onClick={()=>setScr(k)}>{l}</button>
+      ))}
+    </nav>
+
+    {scr==="client"&&<div className="wrap">
+      <div className="hero"><div className="hero-e">🍺</div><div className="hero-t">La Buvette</div><div className="hero-s">Commandez, on vous prévient par SMS</div></div>
+      {cats.map(cat=><div key={cat}>
+        <div className="cat-l">{cat}</div>
+        {menu.filter(i=>i.cat===cat).map(item=><div key={item.id} className="mi">
+          <div className="mi-e">{item.emoji}</div>
+          <div className="mi-i"><div className="mi-n">{item.name}</div><div className="mi-p">{item.price.toFixed(2)} €</div></div>
+          <div className="mi-c">
+            <button className="qb" onClick={()=>rem(item.id)}>−</button>
+            <span className="qd">{cart[item.id]||0}</span>
+            <button className="qb" onClick={()=>add(item.id)}>+</button>
+          </div>
+        </div>)}
+      </div>)}
+      <div style={{height:100}}/>
+      {qty>0&&<div className="cbar"><div className="cinn">
+        <div className="cinf"><span className="cc">{qty} article{qty>1?"s":""}</span><span className="ct">{total.toFixed(2)} €</span></div>
+        <button className="btn" onClick={()=>setScr("checkout")}>Valider ma commande →</button>
+      </div></div>}
+    </div>}
+
+    {scr==="checkout"&&<div className="cow">
+      <button className="bkb" onClick={()=>setScr("client")}>← Retour</button>
+      <div className="sect">Récapitulatif</div>
+      {paying?<div className="paying"><div className="spin"/><div style={{fontFamily:"var(--fd)",fontSize:18,fontWeight:700}}>Paiement en cours…</div><div style={{color:"var(--muted)",fontSize:13,marginTop:8}}>Ne ferme pas cette page</div></div>:<>
+        <div className="rc">
+          {Object.entries(cart).map(([id,q])=>{const it=menu.find(i=>i.id===+id);if(!it)return null;return <div key={id} className="ri"><span>{it.emoji} {it.name} × {q}</span><span>{(it.price*q).toFixed(2)} €</span></div>;})}
+          <div className="rtot"><span>Total</span><span>{total.toFixed(2)} €</span></div>
+        </div>
+        <div className="fl">Ton numéro de téléphone</div>
+        <input className="fi" placeholder="06 12 34 56 78" value={phone} onChange={e=>setPhone(e.target.value)}/>
+        <div className="sbox">
+          <div className="sh"><span style={{fontSize:12,color:"var(--muted)",textTransform:"uppercase",letterSpacing:1}}>💳 Paiement sécurisé</span><span style={{fontWeight:700,color:"#635bff",fontSize:14}}>⚡ Stripe</span></div>
+          <div className="fl">Nom sur la carte</div>
+          <input className="ci" style={{width:"100%"}} placeholder="Jean Dupont" value={cname} onChange={e=>setCname(e.target.value)}/>
+          <div className="fl" style={{marginTop:12}}>Numéro de carte</div>
+          <div className="cnw">
+            <input className="ci" style={{width:"100%",paddingRight:60}} placeholder="1234 5678 9012 3456" value={cnum} onChange={e=>setCnum(f4(e.target.value))}/>
+            <span className="cbi" style={{color:brand(cnum)==="VISA"?"#1a1f71":brand(cnum)==="MC"?"#eb001b":"#007bc1"}}>{brand(cnum)}</span>
+          </div>
+          <div className="cr2">
+            <div><div className="fl">Expiration</div><input className="ci" placeholder="MM/AA" value={exp} onChange={e=>setExp(fE(e.target.value))}/></div>
+            <div><div className="fl">CVC</div><input className="ci" placeholder="123" maxLength="4" value={cvc} onChange={e=>setCvc(e.target.value.replace(/\D/g,"").slice(0,4))}/></div>
+          </div>
+          <div className="secr">🔒 Chiffrement SSL — données protégées</div>
+        </div>
+        {err&&<div className="errb">⚠️ {err}</div>}
+        <button className="btn" disabled={!phone||qty===0} onClick={pay}>Payer {total.toFixed(2)} € →</button>
+      </>}
+    </div>}
+
+    {scr==="confirmation"&&<div className="cfm">
+      <div className="cfm-i">🎉</div>
+      <div className="cfm-t">Commande reçue !</div>
+      <p className="cfm-s">Paiement validé. On prépare ta commande.</p>
+      <div className="cfm-id">CMD-{String(cnt).padStart(3,"0")}</div>
+      <div className="snote">📱 Tu recevras un <strong>SMS au {lastPh||"06 XX XX XX XX"}</strong> dès que ta commande est prête.</div>
+      <button className="btn" style={{marginTop:32}} onClick={()=>setScr("client")}>Nouvelle commande</button>
+    </div>}
+
+    {scr==="cuisine"&&<div className="kw">
+      <div className="kh"><div className="kt">🍳 Cuisine</div><div className="lbdg"><div className="ldot"/>En direct</div></div>
+      <div className="srow">
+        {[["en_attente","En attente"],["en_preparation","En cours"],["pret","Terminées"]].map(([s,l])=>(
+          <div key={s} className="scrd"><div className="sval">{orders.filter(o=>o.status===s).length}</div><div className="slbl">{l}</div></div>
+        ))}
+      </div>
+      <div className="ogrd">
+        {orders.map(o=><div key={o.id} className={`ocrd ${SC[o.status]}`}>
+          <div className="otop">
+            <div><div className="oid">{o.id}</div><div className="oph">📱 {o.phone}</div></div>
+            <div style={{textAlign:"right"}}><div className={`sbdg ${SC[o.status]}`}>{SL[o.status]}</div><div className="otim" style={{marginTop:4}}>{o.time}</div></div>
+          </div>
+          <div className="oitms">{o.items.map((it,i)=><div key={i} className="oln"><span>× {it.qty}</span><span>{it.name}</span></div>)}</div>
+          <div className="ototl">{o.total.toFixed(2)} €</div>
+          {o.status==="en_attente"&&<button className="kbtn start" onClick={()=>advance(o.id)}>🍳 Commencer la préparation</button>}
+          {o.status==="en_preparation"&&<button className="kbtn done" onClick={()=>advance(o.id)}>✅ Prêt → SMS envoyé</button>}
+          {o.status==="pret"&&<button className="kbtn sent">📱 SMS envoyé</button>}
+        </div>)}
+      </div>
+    </div>}
+
+    {scr==="admin"&&<div className="adw">
+      <div className="adh"><div className="adt">⚙️ Menu</div><button className="badd" onClick={()=>setModal(true)}>+ Ajouter</button></div>
+      <div className="adtb">
+        <div className="adr hdr"><span/><span>Produit</span><span>Prix</span><span>Sauv.</span><span>Supp.</span></div>
+        {menu.map(item=><div key={item.id} className="adr">
+          <div style={{fontSize:22,textAlign:"center"}}>{item.emoji}</div>
+          <div><div style={{fontSize:15,fontWeight:500}}>{item.name}</div><div style={{fontSize:11,color:"var(--muted)",marginTop:2}}>{item.cat}</div></div>
+          <input className="prf" type="number" step="0.5" value={prices[item.id]??item.price} onChange={e=>setPrices(p=>({...p,[item.id]:e.target.value}))}/>
+          <button className="svb" onClick={()=>saveP(item.id)}>{savedId===item.id?"✓":"Sauver"}</button>
+          <button className="dlb" onClick={()=>delIt(item.id)}>🗑</button>
+        </div>)}
+      </div>
+    </div>}
+
+    {modal&&<div className="mlov" onClick={()=>setModal(false)}>
+      <div className="mld" onClick={e=>e.stopPropagation()}>
+        <div className="mlt">Nouveau produit</div>
+        <div className="fl">Emoji</div><input className="fi" value={nw.emoji} onChange={e=>setNw(n=>({...n,emoji:e.target.value}))}/>
+        <div className="fl">Nom</div><input className="fi" placeholder="Ex: Limonade" value={nw.name} onChange={e=>setNw(n=>({...n,name:e.target.value}))}/>
+        <div className="fl">Prix (€)</div><input className="fi" type="number" placeholder="2.50" value={nw.price} onChange={e=>setNw(n=>({...n,price:e.target.value}))}/>
+        <div className="fl">Catégorie</div>
+        <select className="fi" style={{appearance:"none"}} value={nw.cat} onChange={e=>setNw(n=>({...n,cat:e.target.value}))}>
+          {["Boissons","Chauds","Snacks"].map(c=><option key={c}>{c}</option>)}
+        </select>
+        <div className="mla">
+          <button className="mlc" onClick={()=>setModal(false)}>Annuler</button>
+          <button className="mlok" onClick={addIt}>Ajouter</button>
+        </div>
+      </div>
+    </div>}
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
